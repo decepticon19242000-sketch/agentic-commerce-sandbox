@@ -1,14 +1,17 @@
 """FastAPI + FastMCP + Poppy REST + /sandbox Live Dashboard server."""
 
 import argparse
+from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import HTMLResponse, JSONResponse
 try:
     from mcp.server.mcpserver import MCPServer as FastMCP
+    from mcp.server.transport_security import TransportSecuritySettings
 except ImportError:
     from mcp.server.fastmcp import FastMCP
+    TransportSecuritySettings = None
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel
 
@@ -32,17 +35,34 @@ for _fn, _ann in (
 ):
     mcp.tool(annotations=_ann)(_fn)
 
+_mcp_http_app = None
+if hasattr(mcp, "streamable_http_app"):
+    _kwargs = {"streamable_http_path": "/mcp", "stateless_http": True}
+    if TransportSecuritySettings is not None:
+        _kwargs["transport_security"] = TransportSecuritySettings(
+            enable_dns_rebinding_protection=False
+        )
+    _mcp_http_app = mcp.streamable_http_app(**_kwargs)
+elif hasattr(mcp, "sse_app"):
+    _mcp_http_app = mcp.sse_app()
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    """Manage FastMCP streamable HTTP session manager lifecycle."""
+    if hasattr(mcp, "session_manager"):
+        async with mcp.session_manager.run():
+            yield
+    else:
+        yield
+
+
 app = FastAPI(
     title="Agentic Commerce Protection Plan Sandbox",
     version="1.0.0",
     description="100% local protection plan discovery, OTP sign-in, Poppy approval, and mock wallet sandbox.",
+    lifespan=_lifespan,
 )
-
-# Mount FastMCP HTTP/SSE app when available
-if hasattr(mcp, "streamable_http_app"):
-    app.mount("/mcp", mcp.streamable_http_app())
-elif hasattr(mcp, "sse_app"):
-    app.mount("/mcp", mcp.sse_app())
 
 
 def _extract_bearer(authorization: Optional[str]) -> str:
@@ -456,6 +476,10 @@ SANDBOX_HTML = """<!DOCTYPE html>
 def sandbox_dashboard() -> HTMLResponse:
     """Serve the self-contained dark-mode live sandbox dashboard."""
     return HTMLResponse(content=SANDBOX_HTML)
+
+
+if _mcp_http_app is not None:
+    app.mount("/", _mcp_http_app)
 
 
 if __name__ == "__main__":
