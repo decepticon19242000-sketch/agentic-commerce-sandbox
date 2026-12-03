@@ -1,0 +1,263 @@
+{
+  "catalog_version": "mock-commerce-v1",
+  "currency": "USD",
+  "eligibility_rules": {
+    "purchase_window_days": 60,
+    "condition_allowed": ["new", "certified_refurbished"],
+    "plus_tier_note": "Plans ending in -PLUS add tech support and ID monitoring only, NOT extra hardware coverage."
+  },
+  "mock_wallet_methods": [
+    {
+      "wallet_id": "pm_applepay_4242",
+      "label": "Apple Pay (Visa \u2022\u2022\u2022\u2022 4242)",
+      "brand": "visa",
+      "default": true
+    },
+    {
+      "wallet_id": "pm_gpay_8819",
+      "label": "Google Pay (Mastercard \u2022\u2022\u2022\u2022 8819)",
+      "brand": "mastercard",
+      "default": false
+    }
+  ],
+  "coverage_faq": [
+    {
+      "topic": "accidental_damage",
+      "keywords": ["drop", "spill", "cracked", "screen", "water", "liquid", "adh", "accident"],
+      "answer": "Accidental Damage from Handling (ADH) covers drops, cracked screens, and liquid spills from day 1. Mechanical/electrical failures start after the manufacturer warranty."
+    },
+    {
+      "topic": "exclusions",
+      "keywords": ["theft", "lost", "stolen", "cosmetic", "scratch", "pre-existing"],
+      "answer": "Loss, theft, intentional damage, pre-existing defects, and purely cosmetic scratches are NOT covered."
+    },
+    {
+      "topic": "claims_and_cancellation",
+      "keywords": ["cancel", "refund", "claim", "limit", "how many", "replace"],
+      "answer": "Up to 3 covered claims per 12-month period (up to item purchase price). Full refund within 30 days if no claim filed; prorated refund afterward."
+    }
+  ],
+  "plans": [
+    {
+      "sku": "MOCK-PHN-MO-ADH",
+      "category": "smartphone",
+      "name": "Monthly Phone Accident Protection",
+      "price_band_min": 0,
+      "price_band_max": 499.99,
+      "billing": "monthly",
+      "term_months": 1,
+      "plan_price": 6.49,
+      "deductible": 39.00,
+      "adh_covered": true,
+      "highlights": ["Cracked screen & liquid spills", "Battery failure <80%", "Cancel anytime"]
+    },
+    {
+      "sku": "MOCK-PHN-2Y-ADH",
+      "category": "smartphone",
+      "name": "2-Year Phone Accident Protection",
+      "price_band_min": 0,
+      "price_band_max": 499.99,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 84.00,
+      "deductible": 39.00,
+      "adh_covered": true,
+      "highlights": ["Drops, spills & cracked screens", "Next-day replacement option", "Saves $71 vs monthly"]
+    },
+    {
+      "sku": "MOCK-PHN-PRO-MO-ADH",
+      "category": "smartphone",
+      "name": "Monthly Flagship Phone Protection",
+      "price_band_min": 500.00,
+      "price_band_max": 2500.00,
+      "billing": "monthly",
+      "term_months": 1,
+      "plan_price": 9.99,
+      "deductible": 69.00,
+      "adh_covered": true,
+      "highlights": ["Day-1 drops, spills & cracked glass", "Same-day local screen repair", "Mechanical & battery coverage"]
+    },
+    {
+      "sku": "MOCK-PHN-PRO-2Y-ADH",
+      "category": "smartphone",
+      "name": "2-Year Flagship Phone Protection",
+      "price_band_min": 500.00,
+      "price_band_max": 2500.00,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 149.00,
+      "deductible": 69.00,
+      "adh_covered": true,
+      "highlights": ["Day-1 drops, spills & cracked glass", "Same-day local screen repair", "Best value for flagship phones"]
+    },
+    {
+      "sku": "MOCK-PHN-PRO-2Y-PLUS",
+      "category": "smartphone",
+      "name": "2-Year Flagship Phone Protection + Membership Perks",
+      "price_band_min": 500.00,
+      "price_band_max": 2500.00,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 189.00,
+      "deductible": 69.00,
+      "adh_covered": true,
+      "highlights": ["Identical hardware coverage to 2-Year Flagship", "Adds 24/7 live tech support & ID monitoring"]
+    },
+    {
+      "sku": "MOCK-LPT-2Y-STD",
+      "category": "laptop",
+      "name": "2-Year Laptop Extended Breakdown Plan",
+      "price_band_min": 0,
+      "price_band_max": 999.99,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 79.00,
+      "deductible": 0.00,
+      "adh_covered": false,
+      "highlights": ["Motherboard, SSD, fan & power surge", "$0 deductible", "Free 2-way depot shipping"]
+    },
+    {
+      "sku": "MOCK-LPT-2Y-ADH",
+      "category": "laptop",
+      "name": "2-Year Laptop Accident + Breakdown Plan",
+      "price_band_min": 0,
+      "price_band_max": 999.99,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 129.00,
+      "deductible": 49.00,
+      "adh_covered": true,
+      "highlights": ["Coffee spills, drops & cracked LCD", "Power surge & battery failure", "5-day repair turnaround"]
+    },
+    {
+      "sku": "MOCK-LPT-PRO-2Y-ADH",
+      "category": "laptop",
+      "name": "2-Year Pro Laptop Accident Plan",
+      "price_band_min": 1000.00,
+      "price_band_max": 4000.00,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 219.00,
+      "deductible": 79.00,
+      "adh_covered": true,
+      "highlights": ["Day-1 liquid spills, drops & hinges", "Covers OLED/Mini-LED displays", "Reimbursement if unrepairable"]
+    },
+    {
+      "sku": "MOCK-LPT-PRO-3Y-ADH",
+      "category": "laptop",
+      "name": "3-Year Pro Laptop Accident Plan",
+      "price_band_min": 1000.00,
+      "price_band_max": 4000.00,
+      "billing": "one_time",
+      "term_months": 36,
+      "plan_price": 279.00,
+      "deductible": 79.00,
+      "adh_covered": true,
+      "highlights": ["36 months accidental + electrical coverage", "One battery replacement included", "Worldwide travel coverage"]
+    },
+    {
+      "sku": "MOCK-TV-3Y-STD",
+      "category": "tv",
+      "name": "3-Year TV Protection Plan",
+      "price_band_min": 0,
+      "price_band_max": 799.99,
+      "billing": "one_time",
+      "term_months": 36,
+      "plan_price": 64.00,
+      "deductible": 0.00,
+      "adh_covered": false,
+      "highlights": ["Dead pixels, backlight & HDMI board", "Power surge from day 1", "$0 deductible"]
+    },
+    {
+      "sku": "MOCK-TV-PRO-4Y-HOME",
+      "category": "tv",
+      "name": "4-Year Large TV In-Home Protection",
+      "price_band_min": 800.00,
+      "price_band_max": 5000.00,
+      "billing": "one_time",
+      "term_months": 48,
+      "plan_price": 159.00,
+      "deductible": 0.00,
+      "adh_covered": false,
+      "highlights": ["Free in-home technician for TVs 55\"+", "Panel, power supply & surge", "$0 deductible, $0 parts/labor"]
+    },
+    {
+      "sku": "MOCK-TAB-2Y-ADH",
+      "category": "tablet",
+      "name": "2-Year Tablet Drop & Spill Plan",
+      "price_band_min": 0,
+      "price_band_max": 799.99,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 69.00,
+      "deductible": 29.00,
+      "adh_covered": true,
+      "highlights": ["Cracked touchscreens & liquid spills", "Charging port & Wi-Fi failure", "Fast mail-in swap"]
+    },
+    {
+      "sku": "MOCK-TAB-PRO-2Y-ADH",
+      "category": "tablet",
+      "name": "2-Year Pro Tablet Drop & Spill Plan",
+      "price_band_min": 800.00,
+      "price_band_max": 2500.00,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 124.00,
+      "deductible": 49.00,
+      "adh_covered": true,
+      "highlights": ["Covers tablet + bundled stylus", "Drops, spills & screen replacement", "Express replacement"]
+    },
+    {
+      "sku": "MOCK-APL-3Y-HOME",
+      "category": "appliance",
+      "name": "3-Year Major Appliance In-Home Plan",
+      "price_band_min": 200.00,
+      "price_band_max": 1499.99,
+      "billing": "one_time",
+      "term_months": 36,
+      "plan_price": 114.00,
+      "deductible": 0.00,
+      "adh_covered": false,
+      "highlights": ["In-home certified technician", "Up to $250 food spoilage credit", "No-lemon replacement guarantee"]
+    },
+    {
+      "sku": "MOCK-APL-5Y-HOME",
+      "category": "appliance",
+      "name": "5-Year Premium Appliance In-Home Plan",
+      "price_band_min": 1500.00,
+      "price_band_max": 6000.00,
+      "billing": "one_time",
+      "term_months": 60,
+      "plan_price": 239.00,
+      "deductible": 0.00,
+      "adh_covered": false,
+      "highlights": ["5 years parts, labor & in-home service", "Compressor, ice maker & control board", "$300 food spoilage credit"]
+    },
+    {
+      "sku": "MOCK-GAM-2Y-ADH",
+      "category": "gaming_audio",
+      "name": "2-Year Console & Audio Accident Plan",
+      "price_band_min": 50.00,
+      "price_band_max": 999.99,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 44.00,
+      "deductible": 19.00,
+      "adh_covered": true,
+      "highlights": ["Controller stick drift, drops & spills", "Disc drive, HDMI & headband breaks", "Fast replacement"]
+    },
+    {
+      "sku": "MOCK-WRB-2Y-ADH",
+      "category": "wearable",
+      "name": "2-Year Smartwatch & Wearable Accident Plan",
+      "price_band_min": 100.00,
+      "price_band_max": 1200.00,
+      "billing": "one_time",
+      "term_months": 24,
+      "plan_price": 54.00,
+      "deductible": 29.00,
+      "adh_covered": true,
+      "highlights": ["Cracked watch crystal & water ingress", "Sensor & battery degradation", "Express swap"]
+    }
+  ]
+}

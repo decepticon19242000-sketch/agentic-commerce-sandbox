@@ -1,0 +1,9 @@
+{
+  "name": "agentic-commerce",
+  "version": "1.0.0",
+  "description": "100% local device protection plan discovery, coverage Q&A, OTP sign-in, Poppy order approval, and mock wallet checkout sandbox.",
+  "author": {
+    "name": "Nikunj"
+  },
+  "license": "MIT"
+}
